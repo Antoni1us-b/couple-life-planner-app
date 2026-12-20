@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ของเรา</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="ของเรา">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#F5F6FA">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F5F6FA;
+      --surface: #FFFFFF;
+      --surface-2: #EEF0F7;
+      --text: #1B1D2E;
+      --muted: #6E728A;
+      --border: #E6E8F2;
+      --accent: #565AE8;
+      --accent-2: #7C6DF2;
+      --accent-soft: #ECEEFF;
+      --shadow: 0 18px 40px -22px rgba(27, 29, 46, 0.25);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0F1221;
+        --surface: #171B2E;
+        --surface-2: #20253D;
+        --text: #F2F3FA;
+        --muted: #9499B5;
+        --border: #272D47;
+        --accent: #7B80FF;
+        --accent-2: #9C8BFF;
+        --accent-soft: rgba(123, 128, 255, 0.18);
+        --shadow: 0 20px 44px -22px rgba(0, 0, 0, 0.65);
+      }
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(600px 360px at 80% -5%, rgba(124, 109, 242, 0.16), transparent 65%),
+        radial-gradient(500px 340px at 10% 100%, rgba(255, 184, 156, 0.20), transparent 65%),
+        var(--bg);
+    }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background: transparent;
+      color: var(--text);
+      font-family: 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px calc(28px + env(safe-area-inset-bottom, 0px));
+    }
+    .card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 28px 22px 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .icon-wrap {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 16px;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px -10px rgba(86, 90, 232, 0.45);
+    }
+    .icon-wrap img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-family: 'Instrument Serif', 'Noto Serif Thai', Georgia, serif;
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1.2;
+      margin: 0 0 8px;
+      letter-spacing: -0.01em;
+    }
+    .sub {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 0 0 20px;
+    }
+    .steps {
+      background: var(--surface-2);
+      border-radius: 20px;
+      padding: 14px 14px 12px;
+      text-align: left;
+      margin-bottom: 18px;
+    }
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 7px 0;
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: var(--text);
+    }
+    .step + .step {
+      border-top: 1px dashed var(--border);
+    }
+    .num {
+      width: 24px;
+      height: 24px;
+      border-radius: 99px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      margin-top: 1px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: 0;
+      text-decoration: none;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 10px 22px -10px rgba(86, 90, 232, 0.55);
+      cursor: pointer;
+    }
+    .btn:active { transform: scale(0.98); }
+    .hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: 12px 0 0;
+      line-height: 1.5;
+    }
+    .spinner {
+      width: 24px;
+      height: 24px;
+      border: 3px solid var(--accent-soft);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="icon-wrap">
+      <img src="./apple-touch-icon.png" alt="ไอคอนแอปของเรา" width="180" height="180">
+    </div>
+
+    <section id="setupView">
+      <div class="eyebrow">HOME SCREEN</div>
+      <h1>แพลนเนอร์ของเรา</h1>
+      <p class="sub">บันทึกไว้บนหน้าจอโฮมของ iPhone เพื่อได้ไอคอนสวยๆ และเปิดใช้งานเหมือนแอปจริง</p>
+
+      <div class="steps" aria-label="วิธีเพิ่มลงหน้าจอโฮม">
+        <div class="step">
+          <span class="num">1</span>
+          <span>แตะปุ่ม <strong>แชร์</strong> (สี่เหลี่ยมมีลูกศรขึ้น) ด้านล่างของ Safari</span>
+        </div>
+        <div class="step">
+          <span class="num">2</span>
+          <span>เลื่อนลงแล้วเลือก <strong>เพิ่มไปยังหน้าจอโฮม</strong></span>
+        </div>
+        <div class="step">
+          <span class="num">3</span>
+          <span>แตะ <strong>เพิ่ม</strong> ไอคอนใหม่ชื่อ “ของเรา” จะขึ้นหน้าจอทันที</span>
+        </div>
+      </div>
+
+      <a id="openBtn" class="btn" href="https://script.google.com/macros/s/AKfycbzJfWDe35LPjpxCXrjDMdVaD00ktGA3GDx08oLhmdsA8RreHJX7kaUcNm1DyKuVOZXNNg/exec">
+        เปิดแพลนเนอร์เลย
+      </a>
+      <p class="hint">ครั้งต่อไปเมื่อแตะไอคอนบนหน้าโฮม ระบบจะพาเข้าแพลนเนอร์ให้โดยอัตโนมัติ</p>
+    </section>
+
+    <section id="launchView" hidden>
+      <div class="spinner" aria-hidden="true"></div>
+      <h1 style="font-size:26px">กำลังเปิดแพลนเนอร์…</h1>
+      <p class="sub" style="margin-bottom:18px">รอสักครู่กำลังพาเข้าสู่ระบบ</p>
+      <a id="fallbackBtn" class="btn" href="https://script.google.com/macros/s/AKfycbzJfWDe35LPjpxCXrjDMdVaD00ktGA3GDx08oLhmdsA8RreHJX7kaUcNm1DyKuVOZXNNg/exec">
+        แตะเพื่อเปิดแพลนเนอร์
+      </a>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const APP_URL = 'https://script.google.com/macros/s/AKfycbzJfWDe35LPjpxCXrjDMdVaD00ktGA3GDx08oLhmdsA8RreHJX7kaUcNm1DyKuVOZXNNg/exec';
+      const isStandalone = window.navigator.standalone === true ||
+        (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+
+      if (isStandalone) {
+        document.getElementById('setupView').hidden = true;
+        document.getElementById('launchView').hidden = false;
+        setTimeout(function () {
+          window.location.replace(APP_URL);
+        }, 80);
+      }
+    })();
+  </script>
+</body>
+</html>
