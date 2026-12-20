@@ -177,11 +177,54 @@
       animation: spin 0.8s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
+    .frame-wrap {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100dvh;
+      padding-top: env(safe-area-inset-top, 0px);
+      background: var(--bg);
+      z-index: 10;
+    }
+    .app-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: var(--bg);
+    }
+    .frame-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: var(--bg);
+      text-align: center;
+      transition: opacity 0.25s ease;
+    }
+    .frame-loader.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .loader-link {
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+    }
     [hidden] { display: none !important; }
   </style>
 </head>
 <body>
-  <main class="card">
+  <main id="setupCard" class="card">
     <div class="icon-wrap">
       <img src="./apple-touch-icon.png" alt="ไอคอนแอปของเรา" width="180" height="180">
     </div>
@@ -209,31 +252,48 @@
       <a id="openBtn" class="btn" href="https://script.google.com/macros/s/AKfycbzJfWDe35LPjpxCXrjDMdVaD00ktGA3GDx08oLhmdsA8RreHJX7kaUcNm1DyKuVOZXNNg/exec">
         เปิดแพลนเนอร์เลย
       </a>
-      <p class="hint">ครั้งต่อไปเมื่อแตะไอคอนบนหน้าโฮม ระบบจะพาเข้าแพลนเนอร์ให้โดยอัตโนมัติ</p>
-    </section>
-
-    <section id="launchView" hidden>
-      <div class="spinner" aria-hidden="true"></div>
-      <h1 style="font-size:26px">กำลังเปิดแพลนเนอร์…</h1>
-      <p class="sub" style="margin-bottom:18px">รอสักครู่กำลังพาเข้าสู่ระบบ</p>
-      <a id="fallbackBtn" class="btn" href="https://script.google.com/macros/s/AKfycbzJfWDe35LPjpxCXrjDMdVaD00ktGA3GDx08oLhmdsA8RreHJX7kaUcNm1DyKuVOZXNNg/exec">
-        แตะเพื่อเปิดแพลนเนอร์
-      </a>
+      <p class="hint">ครั้งต่อไปเมื่อแตะไอคอนบนหน้าโฮม ระบบจะเปิดแบบเต็มจอทันที</p>
     </section>
   </main>
+
+  <div id="frameWrap" class="frame-wrap" hidden>
+    <iframe id="appFrame" class="app-frame" title="แพลนเนอร์ของเรา" allow="clipboard-read; clipboard-write"></iframe>
+    <div id="frameLoader" class="frame-loader">
+      <div class="icon-wrap" style="width:72px;height:72px;border-radius:18px;margin-bottom:14px">
+        <img src="./apple-touch-icon.png" alt="ของเรา" width="180" height="180">
+      </div>
+      <div class="spinner" aria-hidden="true"></div>
+      <div style="font-size:14.5px;font-weight:600;color:var(--text)">กำลังเปิดแพลนเนอร์ของเรา…</div>
+      <a class="loader-link" href="https://script.google.com/macros/s/AKfycbzJfWDe35LPjpxCXrjDMdVaD00ktGA3GDx08oLhmdsA8RreHJX7kaUcNm1DyKuVOZXNNg/exec">
+        เปิดใน Safari แทน
+      </a>
+    </div>
+  </div>
 
   <script>
     (function () {
       const APP_URL = 'https://script.google.com/macros/s/AKfycbzJfWDe35LPjpxCXrjDMdVaD00ktGA3GDx08oLhmdsA8RreHJX7kaUcNm1DyKuVOZXNNg/exec';
       const isStandalone = window.navigator.standalone === true ||
-        (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+        (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+        window.location.search.indexOf('mode=app') >= 0;
 
       if (isStandalone) {
-        document.getElementById('setupView').hidden = true;
-        document.getElementById('launchView').hidden = false;
-        setTimeout(function () {
-          window.location.replace(APP_URL);
-        }, 80);
+        const card = document.getElementById('setupCard');
+        const wrap = document.getElementById('frameWrap');
+        const frame = document.getElementById('appFrame');
+        const loader = document.getElementById('frameLoader');
+
+        card.hidden = true;
+        wrap.hidden = false;
+
+        function hideLoader() {
+          loader.classList.add('hide');
+          setTimeout(function () { loader.hidden = true; }, 280);
+        }
+
+        frame.addEventListener('load', hideLoader);
+        setTimeout(hideLoader, 3500);
+        frame.src = APP_URL;
       }
     })();
   </script>
